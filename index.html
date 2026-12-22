@@ -137,6 +137,34 @@
 
   .about-text { font-size: 16px; color: #374151; max-width: 660px; line-height: 1.9; }
 
+  /* 关于我亮点卡片（量化终端风·浅色） */
+  .about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+  .about-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .2s, transform .2s;
+  }
+  .about-item:hover { border-color: #2563eb; transform: translateY(-2px); }
+  .about-item::after {
+    content: ""; position: absolute; top: 0; right: 0;
+    width: 72px; height: 72px;
+    background: radial-gradient(circle at top right, rgba(37,99,235,.10), transparent 72%);
+    pointer-events: none;
+  }
+  .ai-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: 1.5px;
+    color: #2563eb; font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .about-item h3 { font-size: 17px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+  .about-item p { font-size: 13px; color: #64748b; line-height: 1.7; }
+  @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+
   /* 条目 */
   .entry { margin-bottom: 36px; }
   .entry:last-child { margin-bottom: 0; }
@@ -163,7 +191,7 @@
   .ai-card-head { display: flex; align-items: baseline; gap: 12px; }
   .ai-card-head h3 { font-size: 18px; font-weight: 800; }
   .ai-card-head .role { color: var(--accent); font-weight: 600; font-size: 14px; }
-  .ai-card-head .ai-arrow { margin-left: auto; color: var(--muted); transition: transform .2s; }
+  .ai-card-head .ai-arrow { margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; transition: color .2s; }
   .ai-card:hover .ai-arrow { transform: translateX(3px); }
   .ai-card p { font-size: 14.5px; color: #374151; margin-top: 8px; }
 
@@ -185,6 +213,8 @@
   .btn:hover { opacity: .85; }
   .btn svg { width: 16px; height: 16px; }
   .btn.light { background: #f3f4f6; color: #1f2937; }
+  .contact-mail { font-size: 14px; color: var(--muted); transition: color .2s; }
+  .contact-mail:hover { color: var(--accent); }
 
   footer { border-top: 1px solid var(--line); padding: 32px 0; text-align: center; color: var(--muted); font-size: 13px; }
 
@@ -204,7 +234,6 @@
 <!-- 导航 -->
 <nav class="nav">
   <div class="nav-inner">
-    <div class="brand">钟颖盈<span class="dot">.</span></div>
     <div class="nav-links">
       <a href="#about">关于</a>
       <a href="#education">教育</a>
@@ -257,10 +286,25 @@
     <div class="wrap">
       <h2 class="sec-title"><span class="num">01</span>关于我</h2>
       <p class="about-text">
-        香港城市大学数据科学硕士在读，拥有多段互联网数据分析与跨境电商商务分析实习经历。<br><br>
-        始终把<b>数据准确性</b>放在首位——先核对口径、审计数据质量，确保每一个结论都有可信的数字支撑；<br>坚持让分析<b>落地到业务</b>，用数据验证真实问题、驱动真实决策，而不是停留在理论与模型层面。<br><br>
-        积极拥抱 AI，沉淀了可复用的<b>自动化 Skill</b>，并搭建<b>个人独立工作站</b>，批量高效管理自动化任务。
+        香港城市大学数据科学硕士在读，历经互联网数据分析与跨境电商商务分析多段实战。
       </p>
+      <div class="about-grid">
+        <div class="about-item">
+          <div class="ai-kicker">01 · DATA ACCURACY</div>
+          <h3>数据为真，结论可循</h3>
+          <p>对每一个数字心怀敬畏——先厘清口径、严审数据质量，让每一个结论都经得起推敲。</p>
+        </div>
+        <div class="about-item">
+          <div class="ai-kicker">02 · BUSINESS INSIGHT</div>
+          <h3>洞察照进现实</h3>
+          <p>以数据为尺，丈量真实业务；让洞察照进决策，而非止步于理论模型。</p>
+        </div>
+        <div class="about-item">
+          <div class="ai-kicker">03 · AI AUTOMATION</div>
+          <h3>与 AI 并肩同行</h3>
+          <p>沉淀可复用的自动化 Skill，搭建个人独立工作站，让重复事务高效运转。</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -271,7 +315,7 @@
       <div class="entry">
         <div class="entry-head"><h3>香港城市大学（QS 63）</h3><span class="role">数据科学 · 硕士</span><span class="date">09/2025 - 06/2027</span></div>
         <ul>
-          <li>核心课程：Statistical Machine Learning（机器学习）、Storing and Retrieving Data（数据库管理系统与数据结构）、Deep Learning（深度学习）</li>
+          <li>核心课程：Statistical Machine Learning（机器学习）、Storing and Retrieving Data（数据库管理系统）、Deep Learning（深度学习）、Economic Theory（经济学理论）、Cryptography（密码学）</li>
         </ul>
       </div>
       <div class="entry">
@@ -288,15 +332,16 @@
     <div class="wrap">
       <h2 class="sec-title"><span class="num">03</span>实习经历</h2>
       <div class="entry">
-        <div class="entry-head"><h3>水滴公司</h3><span class="role">商务分析实习生</span><span class="date">12/2026 - 03/2027</span></div>
+        <div class="entry-head"><h3>水滴公司</h3><span class="role">商业分析</span><span class="date">12/2026 - 03/2027</span></div>
         <ul>
           <li><b>跨渠道数据整合：</b>整合 Amazon（美/日/欧/英/澳/加）、Shopify 独立站、Shopee、Rakuten 多渠道销售数据，用 SQL + Python 从飞书多维表格与 Shopify API 提取清洗，搭建统一看板与周/月报，跟踪 GMV、收入、销量、退款及订阅收入达成。</li>
+          <li><b>自动化任务管理：</b>搭建自动化取数任务，定时从 Shopify API 与飞书多维表格提取数据，完成清洗与标准化表格，支撑周/月报的稳定产出。</li>
           <li><b>广告投放分析：</b>分析 meta / Google / Bing / ChatGPT / Woot / affiliate / KOL 多渠道广告表现，计算 ROI、ROAS、CPC 与点击率，定位低效投放。</li>
           <li><b>数据质量与库存：</b>维护 FBA 库存预警看板，分析售后与 VOC 记录，并对报表开展数据质量审计，保障指标口径统一、数据可追溯。</li>
         </ul>
       </div>
       <div class="entry">
-        <div class="entry-head"><h3>货拉拉</h3><span class="role">数据分析实习生</span><span class="date">09/2026 - 12/2026</span></div>
+        <div class="entry-head"><h3>货拉拉</h3><span class="role">策略数据产品</span><span class="date">09/2026 - 12/2026</span></div>
         <ul>
           <li><b>线索评分模型评估：</b>设计对照-处理组受控实验，结合双重差分（DiD）评估线索评分模型对到店率的真实影响，用 LMDI 指数把到店率变化分解为线索覆盖、呼叫努力与各评分层转化；到店率提升 <span class="hl">0.83 个百分点</span>、到店人数 +154、涨幅约 <span class="hl">25.6%</span>。</li>
           <li><b>沉睡线索召回模型：</b>构建 <span class="hl">LightGBM</span> 召回模型，对 <1% 稀有返回事件用 AUC-PR 与 top-K 密度评估，特征冻结于决策点防止泄漏，产出候选名单供销售试点。</li>
@@ -327,13 +372,9 @@
   <section class="section reveal" id="ai">
     <div class="wrap">
       <h2 class="sec-title"><span class="num">04</span>我与 AI</h2>
-      <a class="ai-card" href="skills.html">
-        <div class="ai-card-head"><h3>Skill 自动化</h3><span class="role">AI 助手 · 任务编排</span><span class="ai-arrow">→</span></div>
-        <p>利用 Skill 每日运行可重复执行的任务，将数据提取、看板更新、报表生成等日常工作固化为自动化流程。</p>
-      </a>
-      <a class="ai-card" href="skills.html">
-        <div class="ai-card-head"><h3>个人工作机器人</h3><span class="role">AI 助手 · 每日辅助</span><span class="ai-arrow">→</span></div>
-        <p>搭建个人工作机器人，每日辅助个人工作，例如每日更新自动化任务状态。</p>
+      <a class="ai-card" href="workbench.html">
+        <div class="ai-card-head"><h3>让重复工作，自动运转</h3><span class="role">AI 助手 · 平台搭建</span><span class="ai-arrow">点击查看工作站示例 →</span></div>
+        <p>搭建自动化工作平台，管理自动化流水线——批量高效地管理每一项任务，将时间留给更重要的思考。</p>
       </a>
     </div>
   </section>
@@ -352,15 +393,15 @@
       <div class="entry">
         <div class="entry-head"><h3>统计学习与因果推断</h3><span class="role">A/B 实验 · DiD · 假设检验</span></div>
         <ul>
-          <li>实验设计与评估：对照-处理组受控实验、双重差分（DiD）、样本量测算（α/功效）、A/A 测试与 SRM 校验。</li>
+          <li>实验设计与评估：对照-处理组受控实验、双重差分（DiD）、样本量测算（α/功效）、A/A 测试等</li>
+          <li>因果推断方法：熟悉倾向得分匹配（PSM）、断点回归（RDD）、工具变量（IV）等常用因果识别方法。</li>
           <li>指标拆解：用 log-mean Divisia 指数（LMDI）把业务指标变化分解为各驱动因素。</li>
         </ul>
       </div>
       <div class="entry">
-        <div class="entry-head"><h3>深度学习与 LLM 应用</h3><span class="role">Deep Learning · AI 工具</span></div>
+        <div class="entry-head"><h3>多渠道 API 数据管道管理</h3><span class="role">API 集成 · ETL · 自动化</span></div>
         <ul>
-          <li>深度学习基础：Statistical Machine Learning、Deep Learning 核心课程，掌握 CNN、RNN 等模型原理。</li>
-          <li>AI 工具落地：参与「AI 生成 vs 人工撰写」策略实验、AI 语音助手承接低分线索实验，评估 AI 在实际业务中的效果。</li>
+          <li>通过 SSH 远程管理虚拟机，对接 Amazon、Shopify、领星等多渠道接口，将数据接入本地；运用加工逻辑、打标等手段完成数据清洗，输出各类明细宽表落地本地生产库。</li>
         </ul>
       </div>
       <div class="chip-row">
@@ -387,7 +428,7 @@
     <div class="wrap">
       <h2 class="sec-title"><span class="num">06</span>联系我</h2>
       <div class="contact-box">
-        <a class="btn" href="mailto:zhongyingying20030211@outlook.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>发邮件给我</a>
+        <a class="btn" href="mailto:zhongyingying20030211@outlook.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>zhongyingying20030211@outlook.com</a>
         <a class="btn light" href="tel:+8613827486070"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+86 138 2748 6070</a>
       </div>
     </div>
