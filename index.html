@@ -7,17 +7,12 @@
 <meta name="description" content="钟颖盈（Yingying Zhong）的个人简历：数据分析方向，香港城市大学数据科学硕士在读，货拉拉/去哪儿网/融360 数据分析实习经验。">
 <style>
   :root {
-    --bg: #f5f7fb;
-    --card: #ffffff;
-    --ink: #1a2233;
-    --muted: #667085;
-    --line: #e8ecf3;
-    --accent: #4f46e5;
-    --accent-2: #06b6d4;
-    --grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #06b6d4 100%);
-    --radius: 16px;
-    --shadow: 0 10px 30px rgba(30, 41, 82, .08);
-    --shadow-lg: 0 20px 50px rgba(30, 41, 82, .16);
+    --bg: #ffffff;
+    --ink: #0f1115;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #2563eb;
+    --tag: #1f2937;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -25,147 +20,182 @@
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--ink);
-    line-height: 1.7;
+    line-height: 1.75;
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 28px; }
 
   /* ===== 导航 ===== */
   .nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    backdrop-filter: saturate(180%) blur(14px);
-    background: rgba(255, 255, 255, .82);
+    background: rgba(255, 255, 255, .85);
+    backdrop-filter: saturate(180%) blur(12px);
     border-bottom: 1px solid var(--line);
   }
   .nav-inner {
-    max-width: 1080px; margin: 0 auto; padding: 0 24px;
-    height: 60px; display: flex; align-items: center; justify-content: space-between;
+    max-width: 1080px; margin: 0 auto; padding: 0 28px; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
   }
-  .nav-brand { font-weight: 700; font-size: 17px; letter-spacing: .5px; }
-  .nav-brand .dot { color: var(--accent); }
-  .nav-links { display: flex; gap: 26px; }
+  .brand { font-weight: 800; font-size: 17px; letter-spacing: .3px; }
+  .brand .dot { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; }
   .nav-links a { font-size: 14px; color: var(--muted); transition: color .2s; }
-  .nav-links a:hover { color: var(--accent); }
-  @media (max-width: 640px) { .nav-links { display: none; } }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-mail {
+    font-size: 13px; color: #fff; background: #111827;
+    padding: 8px 16px; border-radius: 999px; font-weight: 500; transition: opacity .2s;
+  }
+  .nav-mail:hover { opacity: .85; }
+  @media (max-width: 768px) { .nav-links { display: none; } .nav-mail { font-size: 12px; padding: 7px 13px; } }
 
-  /* ===== Hero ===== */
+  /* ===== Hero（大横屏首页） ===== */
   .hero {
     position: relative;
-    background: linear-gradient(140deg, #0f172a 0%, #1e1b4b 55%, #172554 100%);
-    color: #fff;
-    padding: 130px 24px 90px;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    padding: 110px 28px 48px;
     overflow: hidden;
+    background: #f8fafc;
   }
   .hero::before {
-    content: ""; position: absolute; inset: 0;
-    background:
-      radial-gradient(600px 300px at 85% 10%, rgba(6, 182, 212, .35), transparent 60%),
-      radial-gradient(500px 280px at 10% 90%, rgba(124, 58, 237, .4), transparent 60%);
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(37, 99, 235, .07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37, 99, 235, .07) 1px, transparent 1px);
+    background-size: 46px 46px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
   }
   .hero::after {
-    content: ""; position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-    background-size: 42px 42px;
-    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(720px 420px at 18% 18%, rgba(37, 99, 235, .14), transparent 60%),
+      radial-gradient(640px 420px at 82% 78%, rgba(6, 182, 212, .14), transparent 60%),
+      radial-gradient(420px 300px at 70% 18%, rgba(124, 58, 237, .10), transparent 60%);
   }
-  .hero-inner { position: relative; max-width: 1080px; margin: 0 auto; display: flex; gap: 48px; align-items: center; }
-  .avatar {
-    flex: 0 0 auto; width: 132px; height: 132px; border-radius: 50%;
-    background: var(--grad);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 54px; font-weight: 700; color: #fff;
-    box-shadow: 0 0 0 6px rgba(255,255,255,.12), var(--shadow-lg);
+  .hero-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .hero-deco .chart {
+    position: absolute; right: 4%; top: 30%;
+    width: 520px; max-width: 48%;
+    opacity: .55;
   }
-  .hero-text h1 { font-size: 44px; font-weight: 800; letter-spacing: 2px; line-height: 1.2; }
-  .hero-text .en { font-size: 15px; color: rgba(255,255,255,.65); margin-top: 2px; letter-spacing: 1px; }
-  .hero-title {
-    display: inline-block; margin-top: 14px; padding: 6px 18px; border-radius: 999px;
-    background: var(--grad); font-size: 15px; font-weight: 600; letter-spacing: 1px;
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-photo {
+    display: block;
+    width: 190px; height: 232px;
+    border-radius: 50%;
+    object-fit: cover; object-position: top center;
+    margin: 0 auto 26px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 76%);
+    mask-image: radial-gradient(ellipse at center, #000 55%, transparent 76%);
   }
-  .hero-contact { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 22px; font-size: 14.5px; color: rgba(255,255,255,.88); }
-  .hero-contact span { display: inline-flex; align-items: center; gap: 8px; }
-  .hero-contact svg { width: 16px; height: 16px; opacity: .85; }
-  .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  .hero-tags span {
-    font-size: 13px; padding: 6px 14px; border-radius: 8px;
-    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: rgba(255,255,255,.92);
+  .hero-greet { font-size: 17px; color: var(--muted); margin-bottom: 22px; }
+  .hero-greet .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.2s ease-in-out infinite; }
+  @keyframes wave { 0%,60%,100%{transform:rotate(0)} 10%{transform:rotate(16deg)} 20%{transform:rotate(-8deg)} 30%{transform:rotate(14deg)} 40%{transform:rotate(-4deg)} }
+
+  .hero-title { font-size: clamp(56px, 10vw, 122px); font-weight: 800; line-height: 1.06; letter-spacing: 1px; }
+  .hero-title .outline {
+    display: block; color: transparent;
+    -webkit-text-stroke: 2px var(--ink);
+    text-stroke: 2px var(--ink);
   }
-  @media (max-width: 720px) {
-    .hero { padding: 110px 20px 60px; }
-    .hero-inner { flex-direction: column; text-align: center; gap: 26px; }
-    .hero-text h1 { font-size: 34px; }
-    .hero-contact { justify-content: center; }
-    .hero-tags { justify-content: center; }
+  .hero-bottom {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    width: 100%; max-width: 980px; margin-top: 60px; gap: 20px;
+  }
+  .hero-info { text-align: left; }
+  .hero-info.right { text-align: right; }
+  .hero-info .label { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .hero-info .val { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .hero-info .logos { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: flex-end; font-size: 14.5px; color: #374151; font-weight: 500; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .btn-solid { background: #111827; color: #fff; padding: 13px 30px; border-radius: 999px; font-size: 14.5px; font-weight: 500; transition: opacity .2s; }
+  .btn-solid:hover { opacity: .85; }
+  .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); padding: 13px 30px; border-radius: 999px; font-size: 14.5px; font-weight: 500; transition: background .2s; }
+  .btn-outline:hover { background: #f3f4f6; }
+
+  @media (max-width: 768px) {
+    .hero { min-height: auto; padding: 122px 20px 48px; }
+    .hero-title { font-size: clamp(46px, 16vw, 76px); letter-spacing: 2px; }
+    .hero-photo { width: 150px; height: 184px; }
+    .hero-deco .chart { max-width: 82%; opacity: .35; right: -8%; top: 22%; }
+    .hero-bottom { justify-content: center; }
+    .hero-info, .hero-info.right { text-align: center; }
+    .hero-info .logos { justify-content: center; }
   }
 
-  /* ===== 主体 ===== */
-  .main { max-width: 1080px; margin: 0 auto; padding: 48px 24px 80px; }
-  .grid { display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: start; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    box-shadow: var(--shadow); padding: 28px; margin-bottom: 24px;
-  }
-  .side .card:last-child { margin-bottom: 0; }
-
+  /* ===== 分区 ===== */
+  .section { padding: 50px 0; border-top: 1px solid var(--line); }
   .sec-title {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 19px; font-weight: 800; margin-bottom: 20px; letter-spacing: 1px;
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    color: var(--muted); text-transform: uppercase; margin-bottom: 30px;
   }
-  .sec-title::before { content: ""; width: 5px; height: 22px; border-radius: 3px; background: var(--grad); }
+  .sec-title .num { color: var(--accent); margin-right: 8px; }
 
-  /* 技能条 */
-  .skill { margin-bottom: 18px; }
-  .skill:last-child { margin-bottom: 0; }
-  .skill-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
-  .skill-head b { font-weight: 700; }
-  .skill-head i { font-style: normal; color: var(--muted); font-size: 13px; }
-  .skill-bar { height: 8px; border-radius: 99px; background: #eef1f7; overflow: hidden; }
-  .skill-bar span { display: block; height: 100%; border-radius: 99px; background: var(--grad); width: 0; transition: width 1.1s cubic-bezier(.22,.8,.36,1); }
+  .about-text { font-size: 16px; color: #374151; max-width: 660px; line-height: 1.9; }
 
-  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    font-size: 12.5px; padding: 5px 12px; border-radius: 999px;
-    background: #eef2ff; color: #4338ca; border: 1px solid #e0e7ff;
-  }
-  .chip.alt { background: #ecfeff; color: #0e7490; border-color: #cffafe; }
-
-  .info-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
-  .info-row:last-child { border-bottom: none; }
-  .info-row svg { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 4px; color: var(--accent); }
-  .info-row small { color: var(--muted); display: block; }
-
-  /* 时间线 */
-  .timeline { position: relative; padding-left: 26px; }
-  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
-  .tl-item { position: relative; padding-bottom: 26px; }
-  .tl-item:last-child { padding-bottom: 0; }
-  .tl-dot { position: absolute; left: -26px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); }
-  .tl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
-  .tl-head h3 { font-size: 17px; font-weight: 800; }
-  .tl-head .role { color: var(--accent); font-weight: 600; font-size: 14px; }
-  .tl-head .date { font-size: 13px; color: var(--muted); white-space: nowrap; }
-  .tl-item p { font-size: 14px; color: var(--ink); margin-top: 10px; }
-  .tl-item ul { list-style: none; margin-top: 8px; }
-  .tl-item ul li { font-size: 14px; position: relative; padding-left: 18px; margin-bottom: 7px; color: #384054; }
-  .tl-item ul li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); }
+  /* 条目 */
+  .entry { margin-bottom: 36px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .entry-head h3 { font-size: 19px; font-weight: 800; }
+  .entry-head .role { color: var(--accent); font-weight: 600; font-size: 14px; }
+  .entry-head .date { font-size: 13.5px; color: var(--muted); margin-left: auto; white-space: nowrap; }
+  .entry ul { list-style: none; margin-top: 12px; }
+  .entry ul li { font-size: 14.5px; color: #374151; position: relative; padding-left: 16px; margin-bottom: 7px; }
+  .entry ul li::before { content: ""; position: absolute; left: 0; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .entry p { font-size: 14.5px; color: #374151; margin-top: 10px; }
   .hl { color: var(--accent); font-weight: 700; }
 
-  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity: 1; transform: none; }
+  /* 链接卡片 */
+  .ai-card {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .ai-card:hover { border-color: var(--accent); box-shadow: 0 8px 24px rgba(37,99,235,.1); transform: translateY(-2px); }
+  .ai-card-head { display: flex; align-items: baseline; gap: 12px; }
+  .ai-card-head h3 { font-size: 18px; font-weight: 800; }
+  .ai-card-head .role { color: var(--accent); font-weight: 600; font-size: 14px; }
+  .ai-card-head .ai-arrow { margin-left: auto; color: var(--muted); transition: transform .2s; }
+  .ai-card:hover .ai-arrow { transform: translateX(3px); }
+  .ai-card p { font-size: 14.5px; color: #374151; margin-top: 8px; }
 
-  footer { text-align: center; padding: 40px 24px; color: var(--muted); font-size: 13px; }
-  footer b { color: var(--ink); }
+  /* 技能胶囊 */
+  .chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    font-size: 13.5px; padding: 8px 18px; border-radius: 999px;
+    background: #f3f4f6; color: #1f2937; border: 1px solid #e5e7eb;
+  }
+  .chip.dark { background: var(--tag); color: #fff; border-color: var(--tag); }
+
+  /* 联系我 */
+  .contact-box { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #111827; color: #fff; font-size: 14px; font-weight: 500;
+    padding: 12px 22px; border-radius: 999px; transition: opacity .2s;
+  }
+  .btn:hover { opacity: .85; }
+  .btn svg { width: 16px; height: 16px; }
+  .btn.light { background: #f3f4f6; color: #1f2937; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0; text-align: center; color: var(--muted); font-size: 13px; }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
 
   @media print {
     .nav, footer { display: none; }
-    .hero { padding: 40px 24px; background: #fff; color: var(--ink); }
-    .hero-contact, .hero-tags span { color: var(--ink); background: none; border-color: var(--line); }
-    .card { box-shadow: none; break-inside: avoid; }
+    .hero { padding: 30px 0; }
     .reveal { opacity: 1; transform: none; }
-    .skill-bar span { width: 100% !important; }
+    .section { border-top: 1px solid #ddd; }
   }
 </style>
 </head>
@@ -174,169 +204,198 @@
 <!-- 导航 -->
 <nav class="nav">
   <div class="nav-inner">
-    <div class="nav-brand">钟颖盈<span class="dot">.</span></div>
+    <div class="brand">钟颖盈<span class="dot">.</span></div>
     <div class="nav-links">
-      <a href="#about">关于我</a>
+      <a href="#about">关于</a>
       <a href="#education">教育</a>
       <a href="#experience">实习</a>
-      <a href="#projects">项目</a>
+      <a href="#ai">我与 AI</a>
       <a href="#skills">技能</a>
+      <a href="#contact">联系我</a>
     </div>
+    <a class="nav-mail" href="mailto:zhongyingying20030211@outlook.com">zhongyingying20030211@outlook.com</a>
   </div>
 </nav>
 
 <!-- Hero -->
 <header class="hero">
-  <div class="hero-inner">
-    <div class="avatar">钟</div>
-    <div class="hero-text">
-      <h1>钟颖盈</h1>
-      <div class="en">Yingying Zhong · Data Analyst</div>
-      <div><span class="hero-title">数据分析 · 实习生 / 校招</span></div>
-      <div class="hero-contact">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+86 138 2748 6070</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>zhongyingying20030211@outlook.com</span>
+  <div class="hero-deco" aria-hidden="true">
+    <svg class="chart" viewBox="0 0 520 200" preserveAspectRatio="xMidYMid meet">
+      <polyline fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="0,160 52,140 104,148 156,112 208,120 260,88 312,96 364,64 416,72 468,40 520,48"/>
+      <polyline fill="none" stroke="#06b6d4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" points="0,180 60,172 120,176 180,150 240,158 300,132 360,138 420,110 480,116 520,102"/>
+      <circle cx="260" cy="88" r="4.5" fill="#2563eb"/>
+      <circle cx="364" cy="64" r="4.5" fill="#2563eb"/>
+      <circle cx="468" cy="40" r="4.5" fill="#2563eb"/>
+      <circle cx="180" cy="150" r="3.5" fill="#06b6d4"/>
+      <circle cx="420" cy="110" r="3.5" fill="#06b6d4"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <img class="hero-photo" src="photo.jpg" alt="钟颖盈的照片">
+    <div class="hero-greet"><span class="wave">👋</span> Hi, I'm Yingying — a data analyst</div>
+    <h1 class="hero-title">In Data<span class="outline">We Trust</span></h1>
+    <div class="hero-bottom">
+      <div class="hero-info">
+        <div class="label">Currently · 现就读</div>
+        <div class="val">香港城市大学 · 数据科学硕士（2027 届）</div>
       </div>
-      <div class="hero-tags">
-        <span>SQL</span><span>Python</span><span>Tableau</span><span>A/B 实验</span><span>机器学习</span><span>数据可视化</span>
+      <div class="hero-btns">
+        <a class="btn-solid" href="#about">查看简历</a>
+        <a class="btn-outline" href="#contact">联系我</a>
+      </div>
+      <div class="hero-info right">
+        <div class="label">Previously interned at · 曾实习</div>
+        <div class="logos"><span>水滴公司</span><span>货拉拉</span><span>去哪儿网</span><span>融360</span></div>
       </div>
     </div>
   </div>
 </header>
 
-<!-- 主体 -->
-<main class="main">
-  <div class="grid">
-    <!-- 左侧栏 -->
-    <aside class="side">
+<main>
+  <!-- 关于 -->
+  <section class="section reveal" id="about">
+    <div class="wrap">
+      <h2 class="sec-title"><span class="num">01</span>关于我</h2>
+      <p class="about-text">
+        香港城市大学数据科学硕士在读，拥有多段互联网数据分析与跨境电商商务分析实习经历。<br><br>
+        始终把<b>数据准确性</b>放在首位——先核对口径、审计数据质量，确保每一个结论都有可信的数字支撑；<br>坚持让分析<b>落地到业务</b>，用数据验证真实问题、驱动真实决策，而不是停留在理论与模型层面。<br><br>
+        积极拥抱 AI，沉淀了可复用的<b>自动化 Skill</b>，并搭建<b>个人独立工作站</b>，批量高效管理自动化任务。
+      </p>
+    </div>
+  </section>
 
-      <section class="card reveal" id="about">
-        <h2 class="sec-title">关于我</h2>
-        <p style="font-size:14px;color:#384054;">
-          香港城市大学数据科学硕士在读，拥有三段互联网数据分析实习经历。
-          擅长从数据中发现问题、用实验验证策略、以可视化沉淀结论，
-          熟练使用 SQL、Python 与 Tableau 完成从埋点到洞察的全链路分析。
-        </p>
-      </section>
+  <!-- 教育 -->
+  <section class="section reveal" id="education">
+    <div class="wrap">
+      <h2 class="sec-title"><span class="num">02</span>教育背景</h2>
+      <div class="entry">
+        <div class="entry-head"><h3>香港城市大学（QS 63）</h3><span class="role">数据科学 · 硕士</span><span class="date">09/2025 - 06/2027</span></div>
+        <ul>
+          <li>核心课程：Statistical Machine Learning（机器学习）、Storing and Retrieving Data（数据库管理系统与数据结构）、Deep Learning（深度学习）</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>北京林业大学（211 工程）</h3><span class="role">数学与应用数学 · 学士</span><span class="date">09/2021 - 06/2025</span></div>
+        <ul>
+          <li>核心课程：数学分析（94）、数据结构（94）、Java 开发（93）、概率论与数理统计（90）、数值计算（88）、数学建模与实验（86）</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-      <section class="card reveal" id="skills">
-        <h2 class="sec-title">核心技能</h2>
-        <div class="skill"><div class="skill-head"><b>SQL / Hive</b><i>熟练</i></div><div class="skill-bar"><span data-w="95%"></span></div></div>
-        <div class="skill"><div class="skill-head"><b>Python</b><i>Pandas · Numpy · Matplotlib</i></div><div class="skill-bar"><span data-w="90%"></span></div></div>
-        <div class="skill"><div class="skill-head"><b>Tableau</b><i>可视化看板</i></div><div class="skill-bar"><span data-w="92%"></span></div></div>
-        <div class="skill"><div class="skill-head"><b>机器学习</b><i>XGBoost · LightGBM · Prophet</i></div><div class="skill-bar"><span data-w="80%"></span></div></div>
-        <div class="skill"><div class="skill-head"><b>统计学</b><i>A/B 实验 · 假设检验</i></div><div class="skill-bar"><span data-w="88%"></span></div></div>
-      </section>
+  <!-- 实习 -->
+  <section class="section reveal" id="experience">
+    <div class="wrap">
+      <h2 class="sec-title"><span class="num">03</span>实习经历</h2>
+      <div class="entry">
+        <div class="entry-head"><h3>水滴公司</h3><span class="role">商务分析实习生</span><span class="date">12/2026 - 03/2027</span></div>
+        <ul>
+          <li><b>跨渠道数据整合：</b>整合 Amazon（美/日/欧/英/澳/加）、Shopify 独立站、Shopee、Rakuten 多渠道销售数据，用 SQL + Python 从飞书多维表格与 Shopify API 提取清洗，搭建统一看板与周/月报，跟踪 GMV、收入、销量、退款及订阅收入达成。</li>
+          <li><b>广告投放分析：</b>分析 meta / Google / Bing / ChatGPT / Woot / affiliate / KOL 多渠道广告表现，计算 ROI、ROAS、CPC 与点击率，定位低效投放。</li>
+          <li><b>数据质量与库存：</b>维护 FBA 库存预警看板，分析售后与 VOC 记录，并对报表开展数据质量审计，保障指标口径统一、数据可追溯。</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>货拉拉</h3><span class="role">数据分析实习生</span><span class="date">09/2026 - 12/2026</span></div>
+        <ul>
+          <li><b>线索评分模型评估：</b>设计对照-处理组受控实验，结合双重差分（DiD）评估线索评分模型对到店率的真实影响，用 LMDI 指数把到店率变化分解为线索覆盖、呼叫努力与各评分层转化；到店率提升 <span class="hl">0.83 个百分点</span>、到店人数 +154、涨幅约 <span class="hl">25.6%</span>。</li>
+          <li><b>沉睡线索召回模型：</b>构建 <span class="hl">LightGBM</span> 召回模型，对 <1% 稀有返回事件用 AUC-PR 与 top-K 密度评估，特征冻结于决策点防止泄漏，产出候选名单供销售试点。</li>
+          <li><b>生产服务支撑：</b>支持线索评分服务每日重训与每周特征优化，用 Hive SQL + Python 处理 87 城、日均数千条新线索的评分排序，支撑每月 <span class="hl">10 万+</span> 条电销线索精细化运营。</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>去哪儿网</h3><span class="role">数据分析实习生</span><span class="date">03/2026 - 07/2026</span></div>
+        <ul>
+          <li><b>数据看板：</b>搭建小红书引流帖子多维分析看板（帖子类型、创作者属性 × 消耗、曝光、阅读），支撑精细化运营。</li>
+          <li><b>实验设计：</b>针对「AI 生成 vs 人工撰写」策略设计实验组/对照组，从产能与质量多维度评估效果。</li>
+          <li><b>文档产出：</b>输出 8 篇分析文档，推动单帖曝光涨幅超 <span class="hl">30%</span>、ROI 提升 <span class="hl">27%</span>。</li>
+          <li><b>时间序列预测：</b>基于 <span class="hl">Prophet + LightGBM</span> 混合模型，结合 chinese-calendar 处理节假日特征，对 8 条业务线核心指标滚动预测。</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>融360</h3><span class="role">数据分析实习生</span><span class="date">12/2025 - 03/2026</span></div>
+        <ul>
+          <li><b>0-1 搭建行为分析体系：</b>完成全链路埋点评估，基于日均 100 万行、200 列、十余张宽表输出标准化字段口径文档，牵头完成数据模型设计评审。</li>
+          <li><b>可视化报表：</b>运用 Tableau 搭建用户行为分析报表框架，落地全量一级指标看板。</li>
+          <li><b>异常排查：</b>定位 abclass 与 UID 非一一对应导致的登录 UV 膨胀 0.3%，24 小时内联动数仓修复，杜绝百万级数据失真风险。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-      <section class="card reveal">
-        <h2 class="sec-title">技能栈</h2>
-        <div class="chip-row">
-          <span class="chip">Tableau</span><span class="chip">SQL</span><span class="chip">Hive</span>
-          <span class="chip alt">Python</span><span class="chip alt">Pandas</span><span class="chip alt">Numpy</span>
-          <span class="chip">R</span><span class="chip alt">Matplotlib</span><span class="chip alt">MySQL</span>
-          <span class="chip">随机森林</span><span class="chip alt">SVM</span><span class="chip">决策树</span>
-        </div>
-      </section>
+  <!-- 我与 AI -->
+  <section class="section reveal" id="ai">
+    <div class="wrap">
+      <h2 class="sec-title"><span class="num">04</span>我与 AI</h2>
+      <a class="ai-card" href="skills.html">
+        <div class="ai-card-head"><h3>Skill 自动化</h3><span class="role">AI 助手 · 任务编排</span><span class="ai-arrow">→</span></div>
+        <p>利用 Skill 每日运行可重复执行的任务，将数据提取、看板更新、报表生成等日常工作固化为自动化流程。</p>
+      </a>
+      <a class="ai-card" href="skills.html">
+        <div class="ai-card-head"><h3>个人工作机器人</h3><span class="role">AI 助手 · 每日辅助</span><span class="ai-arrow">→</span></div>
+        <p>搭建个人工作机器人，每日辅助个人工作，例如每日更新自动化任务状态。</p>
+      </a>
+    </div>
+  </section>
 
-      <section class="card reveal">
-        <h2 class="sec-title">语言 & 证书</h2>
-        <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><div><b>英语</b><small>CET-4 · CET-6</small></div></div>
-        <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><div><b>普通话</b><small>二级甲等</small></div></div>
-        <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><div><b>期望职位</b><small>数据分析（可立即到岗 · 实习 6 个月以上）</small></div></div>
-      </section>
+  <!-- 技能 -->
+  <section class="section reveal" id="skills">
+    <div class="wrap">
+      <h2 class="sec-title"><span class="num">05</span>技能</h2>
+      <div class="entry">
+        <div class="entry-head"><h3>机器学习建模</h3><span class="role">scikit-learn · LightGBM · XGBoost</span></div>
+        <ul>
+          <li>熟练使用 LightGBM、XGBoost 构建分类与排序模型，处理 <1% 稀有事件的不平衡分类问题，用 AUC-PR、top-K 密度等指标评估。</li>
+          <li>时间序列预测：基于 <span class="hl">Prophet + LightGBM</span> 混合模型，结合 chinese-calendar 处理节假日特征，对多条业务线核心指标滚动预测。</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>统计学习与因果推断</h3><span class="role">A/B 实验 · DiD · 假设检验</span></div>
+        <ul>
+          <li>实验设计与评估：对照-处理组受控实验、双重差分（DiD）、样本量测算（α/功效）、A/A 测试与 SRM 校验。</li>
+          <li>指标拆解：用 log-mean Divisia 指数（LMDI）把业务指标变化分解为各驱动因素。</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>深度学习与 LLM 应用</h3><span class="role">Deep Learning · AI 工具</span></div>
+        <ul>
+          <li>深度学习基础：Statistical Machine Learning、Deep Learning 核心课程，掌握 CNN、RNN 等模型原理。</li>
+          <li>AI 工具落地：参与「AI 生成 vs 人工撰写」策略实验、AI 语音助手承接低分线索实验，评估 AI 在实际业务中的效果。</li>
+        </ul>
+      </div>
+      <div class="chip-row">
+        <span class="chip dark">SQL</span>
+        <span class="chip">Python</span>
+        <span class="chip dark">Tableau</span>
+        <span class="chip">Pandas</span>
+        <span class="chip">Numpy</span>
+        <span class="chip dark">Hive</span>
+        <span class="chip">MySQL</span>
+        <span class="chip">R</span>
+        <span class="chip dark">XGBoost</span>
+        <span class="chip">LightGBM</span>
+        <span class="chip">Prophet</span>
+        <span class="chip dark">A/B 实验</span>
+        <span class="chip">假设检验</span>
+        <span class="chip">数据可视化</span>
+      </div>
+    </div>
+  </section>
 
-    </aside>
-
-    <!-- 右侧主内容 -->
-    <section class="content">
-
-      <section class="card reveal" id="education">
-        <h2 class="sec-title">教育背景</h2>
-        <div class="timeline">
-          <div class="tl-item">
-            <span class="tl-dot"></span>
-            <div class="tl-head"><h3>香港城市大学（QS 63）</h3><span class="date">09/2025 - 06/2027</span></div>
-            <p><span class="role">数据科学 · 硕士</span></p>
-            <ul>
-              <li>核心课程：Statistical Machine Learning（机器学习）、Storing and Retrieving Data（数据库管理系统与数据结构）、Deep Learning（深度学习）</li>
-            </ul>
-          </div>
-          <div class="tl-item">
-            <span class="tl-dot"></span>
-            <div class="tl-head"><h3>北京林业大学（211 工程）</h3><span class="date">09/2021 - 06/2025</span></div>
-            <p><span class="role">数学与应用数学 · 学士</span></p>
-            <ul>
-              <li>核心课程：数学分析（94）、数据结构（94）、Java 开发（93）、概率论与数理统计（90）、数值计算（88）、数学建模与实验（86）</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="card reveal" id="experience">
-        <h2 class="sec-title">实习经历</h2>
-        <div class="timeline">
-          <div class="tl-item">
-            <span class="tl-dot"></span>
-            <div class="tl-head"><h3>货拉拉</h3><span class="role">数据分析实习生</span><span class="date">09/2026 - 至今</span></div>
-            <ul>
-              <li><b>线索评分模型：</b>为各渠道电销线索搭建质量评分模型，先以可解释的加权评分跑通 MVP，后迭代升级为 <span class="hl">XGBoost</span>，捕捉特征非线性交互、提升排序精度。</li>
-              <li><b>评分实验与评估：</b>设计线索评分实验，通过分层对照评估模型效果并完成核心指标复盘，项目通过第一期验收，正扩量开展下一轮实验。</li>
-              <li><b>核心成果：</b>到店率提升 <span class="hl">0.83 个百分点</span>、到店人数 +154 人、涨幅约 <span class="hl">25.6%</span>；支撑每月 <span class="hl">10 万+</span> 条电销线索的精细化运营。</li>
-            </ul>
-          </div>
-          <div class="tl-item">
-            <span class="tl-dot"></span>
-            <div class="tl-head"><h3>去哪儿网</h3><span class="role">数据分析实习生</span><span class="date">03/2026 - 07/2026</span></div>
-            <ul>
-              <li><b>数据看板：</b>搭建小红书引流帖子多维分析看板（帖子类型、创作者属性 × 消耗、曝光、阅读），支撑精细化运营。</li>
-              <li><b>实验设计：</b>针对「AI 生成 vs 人工撰写」策略设计实验组/对照组，从产能与质量多维度评估效果。</li>
-              <li><b>文档产出：</b>输出 8 篇分析文档，推动单帖曝光涨幅超 <span class="hl">30%</span>、ROI 提升 <span class="hl">27%</span>。</li>
-              <li><b>时间序列预测：</b>基于 <span class="hl">Prophet + LightGBM</span> 混合模型，结合 chinese-calendar 处理节假日特征，对 8 条业务线核心指标滚动预测。</li>
-            </ul>
-          </div>
-          <div class="tl-item">
-            <span class="tl-dot"></span>
-            <div class="tl-head"><h3>融360</h3><span class="role">数据分析实习生</span><span class="date">12/2025 - 03/2026</span></div>
-            <ul>
-              <li><b>0-1 搭建行为分析体系：</b>完成全链路埋点评估，基于日均 100 万行、200 列、十余张宽表输出标准化字段口径文档，牵头完成数据模型设计评审。</li>
-              <li><b>可视化报表：</b>运用 Tableau 搭建用户行为分析报表框架，落地全量一级指标看板。</li>
-              <li><b>异常排查：</b>定位 abclass 与 UID 非一一对应导致的登录 UV 膨胀 0.3%，24 小时内联动数仓修复，杜绝百万级数据失真风险。</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="card reveal" id="projects">
-        <h2 class="sec-title">项目经历</h2>
-        <div class="timeline">
-          <div class="tl-item">
-            <span class="tl-dot"></span>
-            <div class="tl-head"><h3>京东平台用户购物行为数据分析</h3><span class="date">01/2026 - 02/2026</span></div>
-            <p><span class="role">项目负责人 · MySQL + Tableau + Python</span></p>
-            <ul>
-              <li>基于「GMV = 浏览人数 × 转化率 × 客单价」拆解，分析 100 万+ 条用户行为日志，输出可落地运营策略。</li>
-              <li>MySQL 窗口函数计算次日/三日留存率，漏斗模型定位流失节点，Tableau 搭建交互式仪表盘。</li>
-              <li><b>结论：</b>93% 用户仅浏览未加购，浏览→加购为核心流失节点；双十二活动提升短期留存近 20 个百分点。</li>
-            </ul>
-          </div>
-          <div class="tl-item">
-            <span class="tl-dot"></span>
-            <div class="tl-head"><h3>A/B 实验评估页面设计对购买转化率的影响</h3><span class="date">08/2025 - 09/2025</span></div>
-            <p><span class="role">项目负责人 · Python 统计检验</span></p>
-            <ul>
-              <li>30 万+ 用户页面行为数据，用户 ID 加盐哈希 50:50 分流、分层随机，α=0.05、功效 80% 测算样本量，前置 A/A 测试与 SRM 校验。</li>
-              <li>双尾 Z 检验 p=0.607，差异无统计显著性，判定新页面未达成 15% 转化目标，建议灰度放量迭代。</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-    </section>
-  </div>
+  <!-- 联系我 -->
+  <section class="section reveal" id="contact">
+    <div class="wrap">
+      <h2 class="sec-title"><span class="num">06</span>联系我</h2>
+      <div class="contact-box">
+        <a class="btn" href="mailto:zhongyingying20030211@outlook.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>发邮件给我</a>
+        <a class="btn light" href="tel:+8613827486070"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+86 138 2748 6070</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  © 2026 <b>钟颖盈</b> · 数据分析 · 用数据驱动决策
+  © 2026 钟颖盈 · 用数据驱动决策
 </footer>
 
 <script>
@@ -345,17 +404,6 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // 技能条动画
-  const sb = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('.skill-bar span').forEach(s => { s.style.width = s.dataset.w; });
-        sb.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('.card').forEach(el => sb.observe(el));
 </script>
 </body>
 </html>
